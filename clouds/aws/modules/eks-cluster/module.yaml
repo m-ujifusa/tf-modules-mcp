@@ -1,0 +1,44 @@
+layer: 2
+short_name: eks
+dependencies:
+  - vpc
+wiring:
+  vpc:
+    vpc_id: vpc_id
+    private_subnet_ids: subnet_ids
+identity_defaults:
+  cluster_version: '"1.31"'
+key_outputs:
+  - cluster_name
+  - cluster_endpoint
+cost:
+  free: false
+  notes: "Control plane only; node costs are separate (see eks-node-group)"
+  tiers:
+    dev:
+      monthly_usd: 78.00
+      breakdown:
+        - label: "EKS control plane"
+          monthly_usd: 73.00
+        - label: "CloudWatch logs (minimal)"
+          monthly_usd: 5.00
+    staging:
+      monthly_usd: 100.00
+      breakdown:
+        - label: "EKS control plane"
+          monthly_usd: 73.00
+        - label: "CloudWatch logs"
+          monthly_usd: 25.00
+        - label: "KMS encryption"
+          monthly_usd: 1.00
+    prod:
+      monthly_usd: 175.00
+      breakdown:
+        - label: "EKS control plane"
+          monthly_usd: 73.00
+        - label: "CloudWatch logs (all types)"
+          monthly_usd: 100.00
+        - label: "KMS encryption"
+          monthly_usd: 1.00
+        - label: "KMS API requests"
+          monthly_usd: 1.00

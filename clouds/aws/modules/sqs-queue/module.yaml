@@ -1,0 +1,26 @@
+layer: 5
+short_name: sqs-queue
+dependencies: []
+key_outputs:
+  - queue_arn
+  - queue_url
+  - dlq_arn
+cost:
+  free: false
+  notes: "First 1M requests/mo free; $0.40/million thereafter"
+  tiers:
+    dev:
+      monthly_usd: 0.40
+      breakdown:
+        - label: "Standard queue (1M messages beyond free tier)"
+          monthly_usd: 0.40
+    staging:
+      monthly_usd: 2.00
+      breakdown:
+        - label: "Standard queue (5M messages)"
+          monthly_usd: 2.00
+    prod:
+      monthly_usd: 4.00
+      breakdown:
+        - label: "Standard queue (10M messages)"
+          monthly_usd: 4.00

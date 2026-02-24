@@ -1,0 +1,42 @@
+layer: 2
+short_name: opensearch
+dependencies:
+  - vpc
+  - security-group
+wiring:
+  vpc:
+    subnet_ids: private_subnet_ids
+  security-group:
+    security_group_ids: security_group_id
+key_outputs:
+  - domain_arn
+  - endpoint
+cost:
+  free: false
+  notes: "t3.medium for dev; r6g.large 3-node cluster for prod"
+  tiers:
+    dev:
+      monthly_usd: 51.60
+      breakdown:
+        - label: "t3.medium.search (1 node)"
+          monthly_usd: 50.00
+        - label: "EBS gp3 storage (20 GB)"
+          monthly_usd: 1.60
+    staging:
+      monthly_usd: 60.00
+      breakdown:
+        - label: "t3.medium.search (1 node)"
+          monthly_usd: 50.00
+        - label: "EBS gp3 storage (50 GB)"
+          monthly_usd: 4.00
+        - label: "Data upload"
+          monthly_usd: 6.00
+    prod:
+      monthly_usd: 568.00
+      breakdown:
+        - label: "r6g.large.search (3 nodes)"
+          monthly_usd: 540.00
+        - label: "EBS gp3 storage (100 GB)"
+          monthly_usd: 8.00
+        - label: "Dedicated masters (3x)"
+          monthly_usd: 20.00

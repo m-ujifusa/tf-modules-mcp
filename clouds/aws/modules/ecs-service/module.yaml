@@ -1,0 +1,43 @@
+layer: 3
+short_name: service
+dependencies:
+  - ecs-cluster
+  - vpc
+wiring:
+  ecs-cluster:
+    cluster_arn: cluster_arn
+    cluster_name: cluster_name
+  vpc:
+    vpc_id: vpc_id
+    private_subnet_ids: subnet_ids
+identity_defaults:
+  container_image: '"nginx:alpine"'
+key_outputs:
+  - service_name
+cost:
+  free: false
+  notes: "Fargate task costs; 1 vCPU/2 GB task at desired_count=1 shown"
+  tiers:
+    dev:
+      monthly_usd: 37.55
+      breakdown:
+        - label: "Fargate task (0.5 vCPU, 1 GB, 24/7)"
+          monthly_usd: 17.80
+        - label: "CloudWatch logs ingestion"
+          monthly_usd: 5.00
+        - label: "Second task replica"
+          monthly_usd: 14.75
+    staging:
+      monthly_usd: 45.55
+      breakdown:
+        - label: "Fargate tasks (1 vCPU, 2 GB, desired_count=1)"
+          monthly_usd: 35.55
+        - label: "CloudWatch logs"
+          monthly_usd: 10.00
+    prod:
+      monthly_usd: 86.10
+      breakdown:
+        - label: "Fargate tasks (1 vCPU, 2 GB, desired_count=2)"
+          monthly_usd: 71.10
+        - label: "CloudWatch logs (verbose)"
+          monthly_usd: 15.00

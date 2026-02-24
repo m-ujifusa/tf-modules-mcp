@@ -1,0 +1,7 @@
+layer: 5
+short_name: law
+dependencies: []
+key_outputs:
+  - workspace_id
+  - workspace_guid
+  - app_insights_connection_string

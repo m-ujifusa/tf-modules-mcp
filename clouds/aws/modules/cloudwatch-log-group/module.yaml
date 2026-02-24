@@ -1,0 +1,27 @@
+layer: 6
+short_name: cloudwatch-log-group
+dependencies: []
+key_outputs:
+  - log_group_names
+  - log_group_arns
+cost:
+  free: false
+  notes: "$0.50/GB ingestion + $0.03/GB/mo storage"
+  tiers:
+    dev:
+      monthly_usd: 2.50
+      breakdown:
+        - label: "Log ingestion (5 GB)"
+          monthly_usd: 2.50
+    staging:
+      monthly_usd: 5.00
+      breakdown:
+        - label: "Log ingestion (10 GB)"
+          monthly_usd: 5.00
+    prod:
+      monthly_usd: 25.30
+      breakdown:
+        - label: "Log ingestion (50 GB)"
+          monthly_usd: 25.00
+        - label: "Log storage (30-day retention)"
+          monthly_usd: 0.30

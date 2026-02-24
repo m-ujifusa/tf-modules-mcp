@@ -1,0 +1,31 @@
+layer: 1
+short_name: vpc-endpoints
+dependencies: [vpc]
+wiring:
+  vpc:
+    vpc_id: vpc_id
+    vpc_cidr: vpc_cidr
+    subnet_ids: private_subnet_ids
+    route_table_ids: private_route_table_ids
+key_outputs:
+  - gateway_endpoint_ids
+  - interface_endpoint_ids
+cost:
+  free: false
+  notes: "Gateway endpoints (S3, DynamoDB) are free; Interface endpoints cost per AZ"
+  tiers:
+    dev:
+      monthly_usd: 7.20
+      breakdown:
+        - label: "Interface endpoint (1 AZ)"
+          monthly_usd: 7.20
+    staging:
+      monthly_usd: 21.60
+      breakdown:
+        - label: "Interface endpoints (3 AZs)"
+          monthly_usd: 21.60
+    prod:
+      monthly_usd: 43.20
+      breakdown:
+        - label: "Interface endpoints x2 (3 AZs each)"
+          monthly_usd: 43.20

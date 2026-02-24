@@ -1,0 +1,25 @@
+layer: 1
+short_name: ecr
+dependencies: []
+identity_defaults: {}
+key_outputs:
+  - repository_url
+cost:
+  free: false
+  notes: "$0.10/GB/mo storage; within-region pulls to ECS/EKS are free"
+  tiers:
+    dev:
+      monthly_usd: 0.05
+      breakdown:
+        - label: "Storage (5 images, ~100 MB each)"
+          monthly_usd: 0.05
+    staging:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "Storage (50 images, ~200 MB each)"
+          monthly_usd: 1.00
+    prod:
+      monthly_usd: 10.00
+      breakdown:
+        - label: "Storage (200 images, ~500 MB each)"
+          monthly_usd: 10.00

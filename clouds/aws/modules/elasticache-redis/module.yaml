@@ -1,0 +1,32 @@
+layer: 2
+short_name: elasticache-redis
+dependencies: [vpc, security-group]
+wiring:
+  vpc:
+    subnet_ids: private_subnet_ids
+  security-group:
+    security_group_ids: security_group_id
+key_outputs:
+  - redis_endpoint
+  - redis_reader_endpoint
+  - configuration_endpoint
+  - port
+cost:
+  free: false
+  notes: "cache.t3.micro single node for dev; cluster for prod"
+  tiers:
+    dev:
+      monthly_usd: 12.00
+      breakdown:
+        - label: "cache.t3.micro single node"
+          monthly_usd: 12.00
+    staging:
+      monthly_usd: 49.00
+      breakdown:
+        - label: "cache.t3.medium single node"
+          monthly_usd: 49.00
+    prod:
+      monthly_usd: 190.00
+      breakdown:
+        - label: "cache.r6g.large cluster (1 primary + 1 replica)"
+          monthly_usd: 190.00

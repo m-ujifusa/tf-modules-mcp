@@ -1,0 +1,28 @@
+layer: 1
+short_name: transit-gateway
+dependencies: []
+key_outputs:
+  - tgw_id
+  - tgw_arn
+  - vpc_attachment_ids
+cost:
+  free: false
+  notes: "Cost scales with number of VPC/VPN attachments"
+  tiers:
+    dev:
+      monthly_usd: 36.00
+      breakdown:
+        - label: "TGW attachment (1 VPC)"
+          monthly_usd: 36.00
+    staging:
+      monthly_usd: 72.00
+      breakdown:
+        - label: "TGW attachments (2 VPCs)"
+          monthly_usd: 72.00
+    prod:
+      monthly_usd: 110.00
+      breakdown:
+        - label: "TGW attachments (3 VPCs)"
+          monthly_usd: 108.00
+        - label: "Data processed (100 GB)"
+          monthly_usd: 2.00

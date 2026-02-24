@@ -1,0 +1,32 @@
+layer: 2
+short_name: dynamodb-table
+dependencies: []
+key_outputs:
+  - table_id
+  - table_arn
+  - stream_arn
+cost:
+  free: false
+  notes: "On-demand pricing; costs scale with request volume and storage"
+  tiers:
+    dev:
+      monthly_usd: 1.25
+      breakdown:
+        - label: "Storage (5 GB)"
+          monthly_usd: 1.25
+    staging:
+      monthly_usd: 6.25
+      breakdown:
+        - label: "Storage (10 GB)"
+          monthly_usd: 2.50
+        - label: "Write requests (3M)"
+          monthly_usd: 3.75
+    prod:
+      monthly_usd: 27.50
+      breakdown:
+        - label: "Storage (50 GB)"
+          monthly_usd: 12.50
+        - label: "Write requests (10M)"
+          monthly_usd: 12.50
+        - label: "Read requests (50M)"
+          monthly_usd: 12.50

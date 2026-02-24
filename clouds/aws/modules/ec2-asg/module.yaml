@@ -1,0 +1,37 @@
+layer: 3
+short_name: asg
+dependencies:
+  - vpc
+wiring:
+  vpc:
+    vpc_id: vpc_id
+    private_subnet_ids: subnet_ids
+identity_defaults:
+  asg_name: '"web"'
+key_outputs:
+  - asg_name
+cost:
+  free: false
+  notes: "EC2 instance costs dominate; 2-instance ASG shown"
+  tiers:
+    dev:
+      monthly_usd: 63.20
+      breakdown:
+        - label: "t3.medium instances (2x on-demand)"
+          monthly_usd: 60.00
+        - label: "EBS storage (20 GB x2)"
+          monthly_usd: 3.20
+    staging:
+      monthly_usd: 63.20
+      breakdown:
+        - label: "t3.medium instances (2x on-demand)"
+          monthly_usd: 60.00
+        - label: "EBS gp3 storage (20 GB x2)"
+          monthly_usd: 3.20
+    prod:
+      monthly_usd: 143.20
+      breakdown:
+        - label: "m5.large instances (2x on-demand)"
+          monthly_usd: 140.00
+        - label: "EBS gp3 storage (20 GB x2)"
+          monthly_usd: 3.20

@@ -1,0 +1,26 @@
+layer: 5
+short_name: eventbridge-rule
+dependencies: []
+key_outputs:
+  - rule_arns
+  - event_bus_arn
+  - event_bus_name
+cost:
+  free: false
+  notes: "Scheduled rules free; custom events $1/million"
+  tiers:
+    dev:
+      monthly_usd: 0.00
+      breakdown:
+        - label: "Scheduled rules (free)"
+          monthly_usd: 0.00
+    staging:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "Custom events (1M)"
+          monthly_usd: 1.00
+    prod:
+      monthly_usd: 5.00
+      breakdown:
+        - label: "Custom events (5M)"
+          monthly_usd: 5.00

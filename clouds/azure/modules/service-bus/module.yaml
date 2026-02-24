@@ -1,0 +1,6 @@
+layer: 5
+short_name: service-bus
+dependencies: []
+key_outputs:
+  - namespace_id
+  - endpoint

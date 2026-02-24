@@ -1,0 +1,30 @@
+layer: 4
+short_name: cognito
+dependencies: []
+key_outputs:
+  - user_pool_id
+  - user_pool_arn
+  - client_ids
+cost:
+  free: false
+  notes: "First 50K MAU free; advanced security adds $0.050/MAU"
+  tiers:
+    dev:
+      monthly_usd: 0.00
+      breakdown:
+        - label: "MAU under 50K free tier"
+          monthly_usd: 0.00
+    staging:
+      monthly_usd: 0.00
+      breakdown:
+        - label: "MAU under 50K free tier"
+          monthly_usd: 0.00
+    prod:
+      monthly_usd: 55.00
+      breakdown:
+        - label: "MAU 50K-100K ($0.0055/MAU)"
+          monthly_usd: 27.50
+        - label: "Advanced security (50K MAU)"
+          monthly_usd: 25.00
+        - label: "SMS MFA"
+          monthly_usd: 2.50

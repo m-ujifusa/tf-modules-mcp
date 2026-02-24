@@ -1,0 +1,6 @@
+layer: 5
+short_name: event-hub
+dependencies: []
+key_outputs:
+  - namespace_id
+  - event_hub_ids

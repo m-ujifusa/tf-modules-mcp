@@ -1,0 +1,29 @@
+layer: 4
+short_name: apigw-http
+dependencies: [acm-certificate]
+wiring:
+  acm-certificate:
+    certificate_arn: certificate_arn
+key_outputs:
+  - api_id
+  - invoke_url
+  - execution_arn
+cost:
+  free: false
+  notes: "$1.00/million calls (first 300M/mo); 71% cheaper than REST API"
+  tiers:
+    dev:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "API calls (1M)"
+          monthly_usd: 1.00
+    staging:
+      monthly_usd: 5.00
+      breakdown:
+        - label: "API calls (5M)"
+          monthly_usd: 5.00
+    prod:
+      monthly_usd: 10.00
+      breakdown:
+        - label: "API calls (10M)"
+          monthly_usd: 10.00

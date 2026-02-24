@@ -1,0 +1,10 @@
+layer: 1
+short_name: acm-certificate
+dependencies: [route53-zone]
+wiring:
+  route53-zone:
+    route53_zone_id: public_zone_id
+key_outputs:
+  - certificate_arn
+cost:
+  free: true

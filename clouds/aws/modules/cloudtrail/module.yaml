@@ -1,0 +1,39 @@
+layer: 6
+short_name: cloudtrail
+dependencies: []
+key_outputs:
+  - trail_arn
+  - trail_name
+cost:
+  free: false
+  notes: "First trail management events free; data events $0.10/100K"
+  tiers:
+    dev:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "Management events (first trail, free) + S3 storage"
+          monthly_usd: 1.00
+    staging:
+      monthly_usd: 3.00
+      breakdown:
+        - label: "Management events (first trail, free)"
+          monthly_usd: 0.00
+        - label: "S3 storage (5 GB)"
+          monthly_usd: 0.12
+        - label: "CloudWatch Logs delivery (5 GB)"
+          monthly_usd: 2.50
+        - label: "CloudWatch Logs storage"
+          monthly_usd: 0.38
+    prod:
+      monthly_usd: 10.00
+      breakdown:
+        - label: "Management events (first trail, free)"
+          monthly_usd: 0.00
+        - label: "S3 data events (100K)"
+          monthly_usd: 0.10
+        - label: "CloudWatch Logs delivery (10 GB)"
+          monthly_usd: 5.00
+        - label: "S3 storage (30 GB logs)"
+          monthly_usd: 0.69
+        - label: "CloudWatch Logs storage"
+          monthly_usd: 4.21

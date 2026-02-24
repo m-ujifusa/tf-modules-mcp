@@ -1,0 +1,8 @@
+layer: 3
+short_name: vmss
+dependencies:
+  - vnet
+identity_defaults:
+  vmss_name: '"web"'
+key_outputs:
+  - vmss_id

@@ -1,0 +1,12 @@
+layer: 3
+short_name: app
+dependencies:
+  - container-app-environment
+wiring:
+  container-app-environment:
+    environment_id: container_app_environment_id
+identity_defaults:
+  container_app_name: '"app"'
+key_outputs:
+  - container_app_name
+  - fqdn

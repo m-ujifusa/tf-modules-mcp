@@ -1,0 +1,32 @@
+layer: 1
+short_name: route53-zone
+dependencies: []
+key_outputs:
+  - public_zone_id
+  - public_zone_name_servers
+  - private_zone_id
+cost:
+  free: false
+  notes: "Hosted zone is $0.50/mo; DNS query costs depend on volume"
+  tiers:
+    dev:
+      monthly_usd: 0.50
+      breakdown:
+        - label: "Hosted zone"
+          monthly_usd: 0.50
+    staging:
+      monthly_usd: 0.90
+      breakdown:
+        - label: "Hosted zone"
+          monthly_usd: 0.50
+        - label: "DNS queries (1M)"
+          monthly_usd: 0.40
+    prod:
+      monthly_usd: 5.50
+      breakdown:
+        - label: "Hosted zones (public + private)"
+          monthly_usd: 1.00
+        - label: "DNS queries (10M)"
+          monthly_usd: 4.00
+        - label: "Health checks"
+          monthly_usd: 0.50

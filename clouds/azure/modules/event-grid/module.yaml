@@ -1,0 +1,6 @@
+layer: 5
+short_name: event-grid
+dependencies: []
+key_outputs:
+  - topic_id
+  - topic_endpoint

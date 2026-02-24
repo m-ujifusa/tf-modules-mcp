@@ -1,0 +1,10 @@
+layer: 4
+short_name: agw
+dependencies:
+  - vnet
+wiring:
+  vnet:
+    subnet_id: public_subnet_ids   # AGW needs a dedicated public subnet
+key_outputs:
+  - gateway_id
+  - public_ip_address

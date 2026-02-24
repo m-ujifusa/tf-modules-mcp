@@ -1,0 +1,7 @@
+layer: 4
+short_name: apim
+dependencies: []
+key_outputs:
+  - apim_id
+  - gateway_url
+  - principal_id

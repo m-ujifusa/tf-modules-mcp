@@ -1,0 +1,11 @@
+layer: 3
+short_name: func
+dependencies:
+  - vnet
+identity_defaults:
+  function_name: '"worker"'
+  runtime_stack: '"python"'
+  runtime_version: '"3.11"'
+key_outputs:
+  - function_app_name
+  - default_hostname

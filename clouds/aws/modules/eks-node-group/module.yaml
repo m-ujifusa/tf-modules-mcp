@@ -1,0 +1,40 @@
+layer: 3
+short_name: node_group
+dependencies:
+  - eks-cluster
+  - vpc
+wiring:
+  eks-cluster:
+    cluster_name: cluster_name
+  vpc:
+    private_subnet_ids: subnet_ids
+identity_defaults:
+  node_group_name: '"general"'
+  cluster_version: '"1.31"'
+key_outputs:
+  - node_group_name
+cost:
+  free: false
+  notes: "EC2 node costs; 2-node group shown. Spot saves ~70%"
+  tiers:
+    dev:
+      monthly_usd: 63.20
+      breakdown:
+        - label: "t3.medium nodes (2x on-demand)"
+          monthly_usd: 60.00
+        - label: "EBS storage (20 GB x2)"
+          monthly_usd: 3.20
+    staging:
+      monthly_usd: 143.20
+      breakdown:
+        - label: "m5.large nodes (2x on-demand)"
+          monthly_usd: 140.00
+        - label: "EBS storage (20 GB x2)"
+          monthly_usd: 3.20
+    prod:
+      monthly_usd: 283.20
+      breakdown:
+        - label: "m5.large nodes (4x on-demand)"
+          monthly_usd: 280.00
+        - label: "EBS storage (20 GB x4)"
+          monthly_usd: 6.40

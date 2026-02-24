@@ -1,0 +1,40 @@
+layer: 2
+short_name: msk
+dependencies:
+  - vpc
+  - security-group
+wiring:
+  vpc:
+    subnet_ids: private_subnet_ids
+  security-group:
+    security_group_ids: security_group_id
+key_outputs:
+  - cluster_arn
+  - bootstrap_brokers_sasl_iam
+cost:
+  free: false
+  notes: "3 brokers minimum; t3.small for dev, m5.large for prod"
+  tiers:
+    dev:
+      monthly_usd: 159.00
+      breakdown:
+        - label: "kafka.t3.small (3 brokers)"
+          monthly_usd: 153.00
+        - label: "EBS storage (20 GB x3 brokers)"
+          monthly_usd: 6.00
+    staging:
+      monthly_usd: 250.00
+      breakdown:
+        - label: "kafka.t3.small (3 brokers)"
+          monthly_usd: 153.00
+        - label: "EBS storage (50 GB x3 brokers)"
+          monthly_usd: 15.00
+        - label: "Data transfer and monitoring"
+          monthly_usd: 82.00
+    prod:
+      monthly_usd: 570.00
+      breakdown:
+        - label: "kafka.m5.large (3 brokers)"
+          monthly_usd: 540.00
+        - label: "EBS storage (100 GB x3 brokers)"
+          monthly_usd: 30.00

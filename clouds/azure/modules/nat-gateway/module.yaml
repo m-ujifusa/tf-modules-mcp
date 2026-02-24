@@ -1,0 +1,10 @@
+layer: 1
+short_name: nat-gateway
+dependencies:
+  - vnet
+wiring:
+  vnet:
+    subnet_ids: private_subnet_ids
+key_outputs:
+  - nat_gateway_id
+  - public_ip_addresses

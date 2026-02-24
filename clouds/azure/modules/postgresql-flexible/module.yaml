@@ -1,0 +1,7 @@
+layer: 2
+short_name: postgresql-flexible
+dependencies:
+  - vnet
+key_outputs:
+  - server_id
+  - fqdn

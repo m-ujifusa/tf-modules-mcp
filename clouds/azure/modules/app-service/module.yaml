@@ -1,0 +1,7 @@
+layer: 3
+short_name: app-service
+dependencies: []
+key_outputs:
+  - app_id
+  - default_hostname
+  - principal_id

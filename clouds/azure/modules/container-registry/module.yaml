@@ -1,0 +1,6 @@
+layer: 1
+short_name: acr
+dependencies: []
+identity_defaults: {}
+key_outputs:
+  - login_server

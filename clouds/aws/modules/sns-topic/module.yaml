@@ -1,0 +1,35 @@
+layer: 5
+short_name: sns-topic
+dependencies: []
+key_outputs:
+  - topic_arn
+  - topic_name
+cost:
+  free: false
+  notes: "$0.50/million API requests; delivery costs vary by endpoint type"
+  tiers:
+    dev:
+      monthly_usd: 0.50
+      breakdown:
+        - label: "API requests (1M publishes)"
+          monthly_usd: 0.50
+    staging:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "API requests (1M publishes)"
+          monthly_usd: 0.50
+        - label: "HTTP delivery (1M)"
+          monthly_usd: 0.06
+        - label: "Email delivery (100K)"
+          monthly_usd: 0.20
+        - label: "SQS delivery"
+          monthly_usd: 0.24
+    prod:
+      monthly_usd: 2.00
+      breakdown:
+        - label: "API requests (2M publishes)"
+          monthly_usd: 1.00
+        - label: "HTTP delivery (5M)"
+          monthly_usd: 0.30
+        - label: "Email/SQS delivery"
+          monthly_usd: 0.70

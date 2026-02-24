@@ -1,0 +1,7 @@
+layer: 3
+short_name: cognitive-services
+dependencies: []
+key_outputs:
+  - account_id
+  - endpoint
+  - principal_id

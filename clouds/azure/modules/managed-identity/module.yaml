@@ -1,0 +1,7 @@
+layer: 1
+short_name: managed-identity
+dependencies: []
+key_outputs:
+  - identity_id
+  - principal_id
+  - client_id

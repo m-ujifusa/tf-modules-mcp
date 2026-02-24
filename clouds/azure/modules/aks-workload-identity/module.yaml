@@ -1,0 +1,13 @@
+layer: 3
+short_name: workload_id
+dependencies:
+  - aks-cluster
+wiring:
+  aks-cluster:
+    oidc_issuer_url: oidc_issuer_url
+identity_defaults:
+  identity_name: '"app"'
+  namespace: '"default"'
+  service_account_name: '"app"'
+key_outputs:
+  - identity_client_id

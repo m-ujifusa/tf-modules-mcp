@@ -1,0 +1,39 @@
+layer: 4
+short_name: cloudfront
+dependencies: [s3-bucket, acm-certificate]
+wiring:
+  s3-bucket:
+    default_origin_id: bucket_id
+  acm-certificate:
+    certificate_arn: certificate_arn
+key_outputs:
+  - distribution_id
+  - domain_name
+  - hosted_zone_id
+cost:
+  free: false
+  notes: "$0.085/GB data transfer out + $0.01/10k HTTPS requests"
+  tiers:
+    dev:
+      monthly_usd: 9.60
+      breakdown:
+        - label: "Data transfer (100 GB)"
+          monthly_usd: 8.50
+        - label: "HTTPS requests (1M)"
+          monthly_usd: 1.00
+        - label: "HTTP requests (1M)"
+          monthly_usd: 0.10
+    staging:
+      monthly_usd: 52.50
+      breakdown:
+        - label: "Data transfer (500 GB)"
+          monthly_usd: 42.50
+        - label: "HTTPS requests (10M)"
+          monthly_usd: 10.00
+    prod:
+      monthly_usd: 95.00
+      breakdown:
+        - label: "Data transfer (1 TB)"
+          monthly_usd: 85.00
+        - label: "HTTPS requests (10M)"
+          monthly_usd: 10.00

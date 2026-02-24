@@ -1,0 +1,7 @@
+layer: 2
+short_name: storage
+dependencies: []
+key_outputs:
+  - storage_account_id
+  - storage_account_name
+  - primary_blob_endpoint

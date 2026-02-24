@@ -1,0 +1,17 @@
+layer: 4
+short_name: irsa
+dependencies:
+  - eks-cluster
+wiring:
+  eks-cluster:
+    oidc_provider_arn: oidc_provider_arn
+    oidc_provider_url: oidc_provider_url
+    cluster_name: cluster_name
+identity_defaults:
+  role_name_suffix: '"app"'
+  service_account_namespace: '"default"'
+  service_account_name: '"app"'
+key_outputs:
+  - role_arn
+cost:
+  free: true

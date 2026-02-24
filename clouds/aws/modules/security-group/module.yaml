@@ -1,0 +1,10 @@
+layer: 1
+short_name: security-group
+dependencies: [vpc]
+wiring:
+  vpc:
+    vpc_id: vpc_id
+key_outputs:
+  - security_group_id
+cost:
+  free: true

@@ -1,0 +1,8 @@
+layer: 2
+short_name: sql
+dependencies: []
+key_outputs:
+  - server_id
+  - server_fqdn
+  - database_name
+  - connection_string

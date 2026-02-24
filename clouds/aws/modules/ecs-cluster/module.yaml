@@ -1,0 +1,31 @@
+layer: 2
+short_name: ecs
+dependencies: []
+identity_defaults: {}
+key_outputs:
+  - cluster_name
+cost:
+  free: false
+  notes: "ECS cluster control plane is free; Container Insights and exec logging drive cost"
+  tiers:
+    dev:
+      monthly_usd: 0.00
+      breakdown:
+        - label: "ECS cluster (no Container Insights)"
+          monthly_usd: 0.00
+    staging:
+      monthly_usd: 15.00
+      breakdown:
+        - label: "Container Insights (5 services)"
+          monthly_usd: 10.00
+        - label: "ECS Exec audit logging"
+          monthly_usd: 5.00
+    prod:
+      monthly_usd: 50.00
+      breakdown:
+        - label: "Container Insights (50+ services)"
+          monthly_usd: 40.00
+        - label: "ECS Exec audit logging"
+          monthly_usd: 5.00
+        - label: "Service Connect (Cloud Map)"
+          monthly_usd: 5.00

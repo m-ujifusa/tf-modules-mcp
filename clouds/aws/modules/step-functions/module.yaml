@@ -1,0 +1,29 @@
+layer: 3
+short_name: step-functions
+dependencies: []
+key_outputs:
+  - state_machine_arn
+  - role_arn
+cost:
+  free: false
+  notes: "STANDARD: $0.025/1k transitions; EXPRESS: $1/1M executions"
+  tiers:
+    dev:
+      monthly_usd: 1.06
+      breakdown:
+        - label: "EXPRESS executions (1M short, 1s)"
+          monthly_usd: 1.06
+    staging:
+      monthly_usd: 26.06
+      breakdown:
+        - label: "STANDARD transitions (1M)"
+          monthly_usd: 25.00
+        - label: "CloudWatch Logs delivery"
+          monthly_usd: 1.06
+    prod:
+      monthly_usd: 30.00
+      breakdown:
+        - label: "STANDARD transitions (1M)"
+          monthly_usd: 25.00
+        - label: "CloudWatch Logs delivery"
+          monthly_usd: 5.00

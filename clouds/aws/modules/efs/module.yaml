@@ -1,0 +1,32 @@
+layer: 2
+short_name: efs
+dependencies:
+  - vpc
+  - security-group
+wiring:
+  vpc:
+    subnet_ids: private_subnet_ids
+  security-group:
+    security_group_ids: security_group_id
+key_outputs:
+  - efs_id
+  - dns_name
+cost:
+  free: false
+  notes: "Standard storage $0.30/GB/mo; IA lifecycle cuts cost significantly"
+  tiers:
+    dev:
+      monthly_usd: 7.50
+      breakdown:
+        - label: "Storage 25 GB (Standard)"
+          monthly_usd: 7.50
+    staging:
+      monthly_usd: 15.00
+      breakdown:
+        - label: "Storage 50 GB (Standard)"
+          monthly_usd: 15.00
+    prod:
+      monthly_usd: 30.00
+      breakdown:
+        - label: "Storage 100 GB (Standard, bursting)"
+          monthly_usd: 30.00

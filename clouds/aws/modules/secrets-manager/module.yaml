@@ -1,0 +1,29 @@
+layer: 1
+short_name: secrets-manager
+dependencies: []
+key_outputs:
+  - secret_arn
+  - secret_name
+cost:
+  free: false
+  notes: "$0.40/secret/mo; rotation adds Lambda invocation cost"
+  tiers:
+    dev:
+      monthly_usd: 0.40
+      breakdown:
+        - label: "Secret storage"
+          monthly_usd: 0.40
+    staging:
+      monthly_usd: 0.60
+      breakdown:
+        - label: "Secret storage"
+          monthly_usd: 0.40
+        - label: "Rotation (Lambda invocations)"
+          monthly_usd: 0.20
+    prod:
+      monthly_usd: 0.60
+      breakdown:
+        - label: "Secret storage"
+          monthly_usd: 0.40
+        - label: "Rotation (Lambda invocations)"
+          monthly_usd: 0.20

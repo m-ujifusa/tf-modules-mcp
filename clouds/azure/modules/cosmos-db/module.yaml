@@ -1,0 +1,7 @@
+layer: 2
+short_name: cosmos
+dependencies: []
+key_outputs:
+  - account_id
+  - endpoint
+  - database_id

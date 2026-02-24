@@ -1,0 +1,8 @@
+layer: 2
+short_name: redis
+dependencies: []
+key_outputs:
+  - redis_id
+  - hostname
+  - ssl_port
+  - primary_connection_string

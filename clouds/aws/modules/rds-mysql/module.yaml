@@ -1,0 +1,40 @@
+layer: 2
+short_name: rds-mysql
+dependencies: [vpc, security-group]
+wiring:
+  vpc:
+    subnet_ids: private_subnet_ids
+  security-group:
+    security_group_ids: security_group_id
+key_outputs:
+  - db_endpoint
+  - db_host
+  - db_port
+  - db_name
+cost:
+  free: false
+  notes: "db.t3.micro Single-AZ for dev; Multi-AZ for prod"
+  tiers:
+    dev:
+      monthly_usd: 14.15
+      breakdown:
+        - label: "db.t3.micro Single-AZ"
+          monthly_usd: 13.00
+        - label: "Storage gp3 (20 GB)"
+          monthly_usd: 1.15
+    staging:
+      monthly_usd: 55.10
+      breakdown:
+        - label: "db.t3.medium Single-AZ"
+          monthly_usd: 53.00
+        - label: "Storage gp3 (50 GB)"
+          monthly_usd: 2.10
+    prod:
+      monthly_usd: 117.75
+      breakdown:
+        - label: "db.t3.medium Multi-AZ"
+          monthly_usd: 106.00
+        - label: "Storage gp3 (100 GB)"
+          monthly_usd: 11.50
+        - label: "Automated backups (50 GB over free tier)"
+          monthly_usd: 0.25

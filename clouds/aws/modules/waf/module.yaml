@@ -1,0 +1,41 @@
+layer: 4
+short_name: waf
+dependencies: []
+key_outputs:
+  - waf_arn
+  - waf_id
+cost:
+  free: false
+  notes: "$5/mo Web ACL + $1/mo per managed rule group + $0.60/1M requests"
+  tiers:
+    dev:
+      monthly_usd: 8.00
+      breakdown:
+        - label: "Web ACL"
+          monthly_usd: 5.00
+        - label: "Managed rule groups (2)"
+          monthly_usd: 2.00
+        - label: "Requests (1M)"
+          monthly_usd: 0.60
+        - label: "Log delivery"
+          monthly_usd: 0.40
+    staging:
+      monthly_usd: 15.00
+      breakdown:
+        - label: "Web ACL"
+          monthly_usd: 5.00
+        - label: "Managed rule groups (3)"
+          monthly_usd: 3.00
+        - label: "Requests (10M)"
+          monthly_usd: 6.00
+        - label: "Log delivery"
+          monthly_usd: 1.00
+    prod:
+      monthly_usd: 70.00
+      breakdown:
+        - label: "Web ACL"
+          monthly_usd: 5.00
+        - label: "Managed rule groups (5)"
+          monthly_usd: 5.00
+        - label: "Requests (100M)"
+          monthly_usd: 60.00

@@ -1,0 +1,5 @@
+layer: 5
+short_name: alerts
+dependencies: []
+key_outputs:
+  - action_group_id

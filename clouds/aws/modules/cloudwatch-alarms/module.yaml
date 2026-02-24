@@ -1,0 +1,33 @@
+layer: 6
+short_name: cloudwatch-alarms
+dependencies: []
+key_outputs:
+  - alarm_arns
+  - sns_topic_arn
+cost:
+  free: false
+  notes: "$0.10/standard alarm/mo; composite alarms $0.50/mo"
+  tiers:
+    dev:
+      monthly_usd: 0.50
+      breakdown:
+        - label: "Standard metric alarms (5)"
+          monthly_usd: 0.50
+    staging:
+      monthly_usd: 1.50
+      breakdown:
+        - label: "Standard metric alarms (10)"
+          monthly_usd: 1.00
+        - label: "Composite alarms (1)"
+          monthly_usd: 0.50
+    prod:
+      monthly_usd: 5.50
+      breakdown:
+        - label: "Standard metric alarms (20)"
+          monthly_usd: 2.00
+        - label: "High-resolution alarms (5)"
+          monthly_usd: 1.50
+        - label: "Composite alarms (2)"
+          monthly_usd: 1.00
+        - label: "SNS notifications"
+          monthly_usd: 1.00

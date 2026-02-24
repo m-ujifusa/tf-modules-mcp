@@ -1,0 +1,35 @@
+layer: 6
+short_name: backup
+dependencies: []
+key_outputs:
+  - vault_arn
+  - plan_arn
+cost:
+  free: false
+  notes: "$0.05/GB/mo EBS; $0.10/GB/mo DynamoDB; cross-region adds $0.02/GB"
+  tiers:
+    dev:
+      monthly_usd: 5.00
+      breakdown:
+        - label: "EBS snapshots (100 GB)"
+          monthly_usd: 5.00
+    staging:
+      monthly_usd: 15.00
+      breakdown:
+        - label: "EBS snapshots (200 GB)"
+          monthly_usd: 10.00
+        - label: "RDS snapshots (50 GB)"
+          monthly_usd: 4.75
+        - label: "DynamoDB backup (5 GB)"
+          monthly_usd: 0.50
+    prod:
+      monthly_usd: 90.00
+      breakdown:
+        - label: "EBS snapshots (500 GB)"
+          monthly_usd: 25.00
+        - label: "RDS snapshots (200 GB)"
+          monthly_usd: 19.00
+        - label: "DynamoDB backup (50 GB)"
+          monthly_usd: 5.00
+        - label: "Cross-region copies (1 TB)"
+          monthly_usd: 41.00

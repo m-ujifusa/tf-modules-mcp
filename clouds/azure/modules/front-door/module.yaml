@@ -1,0 +1,6 @@
+layer: 4
+short_name: afd
+dependencies: []
+key_outputs:
+  - profile_id
+  - endpoint_hostnames

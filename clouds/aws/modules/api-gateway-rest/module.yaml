@@ -1,0 +1,33 @@
+layer: 4
+short_name: apigw-rest
+dependencies: [acm-certificate]
+wiring:
+  acm-certificate:
+    certificate_arn: certificate_arn
+key_outputs:
+  - api_id
+  - invoke_url
+  - execution_arn
+cost:
+  free: false
+  notes: "$3.50/million calls (first 333M/mo); cache adds flat cost"
+  tiers:
+    dev:
+      monthly_usd: 3.50
+      breakdown:
+        - label: "API calls (1M)"
+          monthly_usd: 3.50
+    staging:
+      monthly_usd: 17.50
+      breakdown:
+        - label: "API calls (5M)"
+          monthly_usd: 17.50
+    prod:
+      monthly_usd: 49.50
+      breakdown:
+        - label: "API calls (10M)"
+          monthly_usd: 35.00
+        - label: "Caching (0.5 GB)"
+          monthly_usd: 14.40
+        - label: "Data transfer"
+          monthly_usd: 0.10

@@ -1,0 +1,40 @@
+layer: 3
+short_name: lambda
+dependencies:
+  - vpc
+wiring:
+  vpc:
+    private_subnet_ids: vpc_config.subnet_ids
+identity_defaults:
+  function_name: '"worker"'
+  runtime: '"python3.12"'
+  handler: '"main.handler"'
+key_outputs:
+  - function_arn
+cost:
+  free: false
+  notes: "First 1M requests and 400K GB-sec/mo free; shown beyond free tier"
+  tiers:
+    dev:
+      monthly_usd: 2.00
+      breakdown:
+        - label: "Requests (1M invocations)"
+          monthly_usd: 0.20
+        - label: "Duration (128 MB, 200ms avg)"
+          monthly_usd: 1.87
+    staging:
+      monthly_usd: 20.67
+      breakdown:
+        - label: "Requests (10M invocations)"
+          monthly_usd: 2.00
+        - label: "Duration (256 MB, 100ms avg)"
+          monthly_usd: 18.67
+    prod:
+      monthly_usd: 31.33
+      breakdown:
+        - label: "Requests (100M invocations)"
+          monthly_usd: 20.00
+        - label: "Duration (128 MB, 50ms avg)"
+          monthly_usd: 9.33
+        - label: "CloudWatch logs"
+          monthly_usd: 2.00

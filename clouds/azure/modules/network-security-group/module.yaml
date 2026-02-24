@@ -1,0 +1,7 @@
+layer: 1
+short_name: nsg
+dependencies:
+  - vnet
+key_outputs:
+  - nsg_id
+  - nsg_name

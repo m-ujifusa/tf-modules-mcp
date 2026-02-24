@@ -1,0 +1,7 @@
+layer: 1
+short_name: bastion
+dependencies:
+  - vnet
+key_outputs:
+  - bastion_id
+  - public_ip_address

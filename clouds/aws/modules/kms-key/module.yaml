@@ -1,0 +1,27 @@
+layer: 1
+short_name: kms-key
+dependencies: []
+key_outputs:
+  - key_id
+  - key_arn
+cost:
+  free: false
+  notes: "Single-region key costs $1/mo; multi-region adds $1/mo per replica"
+  tiers:
+    dev:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "KMS customer managed key"
+          monthly_usd: 1.00
+    staging:
+      monthly_usd: 1.00
+      breakdown:
+        - label: "KMS customer managed key"
+          monthly_usd: 1.00
+    prod:
+      monthly_usd: 2.00
+      breakdown:
+        - label: "KMS primary key"
+          monthly_usd: 1.00
+        - label: "KMS multi-region replica key"
+          monthly_usd: 1.00

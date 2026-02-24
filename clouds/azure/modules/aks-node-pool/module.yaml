@@ -1,0 +1,12 @@
+layer: 3
+short_name: node_pool
+dependencies:
+  - aks-cluster
+  - vnet
+wiring:
+  aks-cluster:
+    cluster_id: cluster_id
+identity_defaults:
+  node_pool_name: '"general"'
+key_outputs:
+  - node_pool_name

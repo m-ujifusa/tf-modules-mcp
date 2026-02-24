@@ -1,0 +1,26 @@
+layer: 2
+short_name: s3-bucket
+dependencies: []
+key_outputs:
+  - bucket_id
+  - bucket_arn
+  - bucket_regional_domain_name
+cost:
+  free: false
+  notes: "Costs depend on storage volume and request patterns"
+  tiers:
+    dev:
+      monthly_usd: 0.23
+      breakdown:
+        - label: "Storage (10 GB Standard)"
+          monthly_usd: 0.23
+    staging:
+      monthly_usd: 1.15
+      breakdown:
+        - label: "Storage (50 GB Standard)"
+          monthly_usd: 1.15
+    prod:
+      monthly_usd: 4.60
+      breakdown:
+        - label: "Storage (200 GB Standard)"
+          monthly_usd: 4.60

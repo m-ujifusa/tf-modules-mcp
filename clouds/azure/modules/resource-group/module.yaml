@@ -1,0 +1,6 @@
+layer: 1
+short_name: rg
+dependencies: []
+key_outputs:
+  - resource_group_name
+  - location

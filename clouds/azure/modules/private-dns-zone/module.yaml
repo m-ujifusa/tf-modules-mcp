@@ -1,0 +1,6 @@
+layer: 1
+short_name: dns
+dependencies: []
+key_outputs:
+  - zone_id
+  - zone_name

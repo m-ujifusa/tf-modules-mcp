@@ -1,0 +1,39 @@
+layer: 1
+short_name: vpc
+dependencies: []
+identity_defaults:
+  cidr_block: '"10.0.0.0/16"'
+  azs: "local.azs"
+key_outputs:
+  - vpc_id
+cost:
+  free: false
+  notes: "VPC itself is free; NAT Gateways and Flow Logs drive cost"
+  tiers:
+    dev:
+      monthly_usd: 39.60
+      breakdown:
+        - label: "NAT Gateway (single, fixed)"
+          monthly_usd: 36.00
+        - label: "NAT Gateway EIP"
+          monthly_usd: 3.60
+    staging:
+      monthly_usd: 55.00
+      breakdown:
+        - label: "NAT Gateway (single, fixed)"
+          monthly_usd: 36.00
+        - label: "NAT Gateway EIP"
+          monthly_usd: 3.60
+        - label: "VPC Flow Logs (CloudWatch)"
+          monthly_usd: 15.00
+        - label: "Flow logs storage"
+          monthly_usd: 0.40
+    prod:
+      monthly_usd: 130.80
+      breakdown:
+        - label: "NAT Gateways (3-AZ, fixed)"
+          monthly_usd: 108.00
+        - label: "NAT Gateway EIPs (3)"
+          monthly_usd: 10.80
+        - label: "VPC Flow Logs (CloudWatch)"
+          monthly_usd: 12.00

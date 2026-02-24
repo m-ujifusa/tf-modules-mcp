@@ -1,0 +1,33 @@
+layer: 3
+short_name: fargate
+dependencies:
+  - eks-cluster
+  - vpc
+wiring:
+  eks-cluster:
+    cluster_name: cluster_name
+  vpc:
+    private_subnet_ids: subnet_ids
+identity_defaults:
+  profile_name: '"default"'
+key_outputs:
+  - fargate_profile_name
+cost:
+  free: false
+  notes: "Per-pod Fargate pricing; 0.25 vCPU/0.5 GB per pod shown"
+  tiers:
+    dev:
+      monthly_usd: 9.00
+      breakdown:
+        - label: "Fargate pod (0.25 vCPU, 0.5 GB, 24/7)"
+          monthly_usd: 9.00
+    staging:
+      monthly_usd: 36.00
+      breakdown:
+        - label: "Fargate pods (1 vCPU, 2 GB, 24/7)"
+          monthly_usd: 36.00
+    prod:
+      monthly_usd: 72.00
+      breakdown:
+        - label: "Fargate pods (2x 1 vCPU, 2 GB, 24/7)"
+          monthly_usd: 72.00

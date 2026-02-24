@@ -1,0 +1,41 @@
+layer: 4
+short_name: alb
+dependencies: [vpc, security-group, acm-certificate]
+wiring:
+  vpc:
+    vpc_id: vpc_id
+    subnet_ids: public_subnet_ids
+  security-group:
+    security_group_ids: security_group_id
+  acm-certificate:
+    certificate_arn: certificate_arn
+key_outputs:
+  - alb_arn
+  - alb_dns_name
+  - alb_zone_id
+  - target_group_arns
+cost:
+  free: false
+  notes: "ALB fixed cost $16.20/mo + LCU usage"
+  tiers:
+    dev:
+      monthly_usd: 21.20
+      breakdown:
+        - label: "ALB fixed cost"
+          monthly_usd: 16.20
+        - label: "LCU usage (low traffic)"
+          monthly_usd: 5.00
+    staging:
+      monthly_usd: 36.20
+      breakdown:
+        - label: "ALB fixed cost"
+          monthly_usd: 16.20
+        - label: "LCU usage (moderate traffic)"
+          monthly_usd: 20.00
+    prod:
+      monthly_usd: 66.20
+      breakdown:
+        - label: "ALB fixed cost"
+          monthly_usd: 16.20
+        - label: "LCU usage (high traffic)"
+          monthly_usd: 50.00

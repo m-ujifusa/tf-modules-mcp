@@ -1,0 +1,6 @@
+layer: 4
+short_name: static-web-app
+dependencies: []
+key_outputs:
+  - static_web_app_id
+  - default_host_name
