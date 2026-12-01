@@ -1,0 +1,10 @@
+# TechDocs for tf-modules-mcp. Copy to the repo root together with docs/. See docs/onboarding-a-repo.md.
+site_name: Terraform Modules MCP Server
+site_description: Docs for tf-modules-mcp
+repo_url: https://github.com/m-ujifusa/tf-modules-mcp
+edit_uri: edit/HEAD/docs/
+nav:
+  - Overview: index.md
+  - Install: install.md
+plugins:
+  - techdocs-core
