@@ -1,0 +1,20 @@
+# Registers this repo in the Backstage software catalog.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tf-modules-mcp
+  title: Terraform Modules MCP Server
+  description: MCP server that lets AI assistants discover and generate Terraform code from AWS, Azure and GCP module catalogs.
+  annotations:
+    github.com/project-slug: m-ujifusa/tf-modules-mcp
+  tags: [terraform, mcp]
+  links:
+    # No workflow yet: points at the Actions tab. Replace with the deploy workflow when one exists.
+    - url: https://github.com/m-ujifusa/tf-modules-mcp/actions
+      title: GitHub Actions
+      icon: github
+spec:
+  type: tool
+  lifecycle: experimental
+  owner: group:platform-team
+  system: platform-tooling
